@@ -253,3 +253,33 @@
   atlas.after(wave);
   const css=document.createElement('style');css.textContent='.signal-display .atlas .pulse-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;border-radius:0}.signal-display .wave{width:100%;display:block;border-radius:0;overflow:visible}';document.head.append(css);
 })();
+
+
+// v8: optional editorial artwork. Keep the globe when the image is unavailable.
+(function () {
+  function applyArtwork() {
+    const atlas = document.querySelector('.signal-display .atlas');
+    if (!atlas) return;
+    const image = new Image();
+    image.alt = 'Illustration of telecom infrastructure, AI and connected city workflows';
+    image.decoding = 'async';
+    image.onload = function () {
+      if (!atlas.isConnected) return;
+      const frame = document.createElement('div');
+      frame.className = 'telecom-hero-art';
+      frame.append(image);
+      atlas.replaceWith(frame);
+    };
+    image.src = 'telecom-vision.png';
+  }
+  const style = document.createElement('style');
+  style.textContent = [
+    '.telecom-hero-art { position:relative; width:100%; aspect-ratio:16 / 9; overflow:hidden; border-radius:18px; border:1px solid #398b9b; background:#071b30; box-shadow:0 18px 55px #03112080, 0 0 30px #26b4c321; isolation:isolate; }',
+    '.telecom-hero-art img { display:block; width:100%; height:100%; object-fit:cover; }',
+    '.telecom-hero-art::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(180deg,#071b3020 0%,transparent 40%,#071b3045 100%); box-shadow:inset 0 0 22px #071b3060; }',
+    '@media (max-width:600px) { .telecom-hero-art { border-radius:12px; } }'
+  ].join('');
+  document.head.append(style);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyArtwork, {once:true});
+  else applyArtwork();
+})();
