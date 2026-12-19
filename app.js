@@ -124,7 +124,7 @@
     byId("interests").append(card);
   });
   var nav = byId("site-nav");
-  ;(function(){var s=document.createElement('script');s.src='portfolio-v2.js?v=9';document.head.append(s);})();
+  var toggle = document.querySelector(".menu-toggle");
   var links = Array.from(nav.querySelectorAll("a"));
   var sections = links.map(function (link) { return document.querySelector(link.getAttribute("href")); });
   function closeMenu() {
