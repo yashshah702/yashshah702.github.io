@@ -253,3 +253,52 @@
   atlas.after(wave);
   const css=document.createElement('style');css.textContent='.signal-display .atlas .pulse-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;border-radius:0}.signal-display .wave{width:100%;display:block;border-radius:0;overflow:visible}';document.head.append(css);
 })();
+
+
+// Five illustrated disciplines for the hero.
+(function () {
+  const icons = [
+    ['Telecom & Wireless', '<path d="M12 22V9m-5 13 5-13 5 13M8 17h8M5 4a10 10 0 0 0 0 10m14-10a10 10 0 0 1 0 10M8 7a6 6 0 0 0 0 5m8-5a6 6 0 0 1 0 5"/><circle cx="12" cy="7" r="1.5"/>'],
+    ['RF Engineering', '<path d="M2 12h3l3-7 4 14 4-14 3 7h3"/><circle cx="12" cy="12" r="10"/>'],
+    ['Electrical & Electronics', '<rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3m-9-7-3 5h4l-1 4 4-6h-4z"/>'],
+    ['AI & Automation', '<path d="M7 5l5-3 5 3 4 5-2 7-7 5-7-5-2-7zM7 5l5 7 5-7m-14 5 9 2 9-2m-16 7 7-5 7 5m-7-5v10"/><circle cx="12" cy="12" r="2"/>'],
+    ['Product Ownership', '<path d="M3 20h18M5 17v-4m5 4V9m5 8V6m5 11V3M3 10l6-5 5 2 7-5"/>']
+  ];
+  function mount() {
+    const display = document.querySelector('.signal-display');
+    const atlas = display && display.querySelector('.atlas');
+    if (!atlas || display.querySelector('.discipline-icons')) return;
+    const list = document.createElement('ul');
+    list.className = 'discipline-icons';
+    list.setAttribute('aria-label', 'Engineering and product disciplines');
+    icons.forEach(function (item, index) {
+      const li = document.createElement('li');
+      li.style.setProperty('--i', index);
+      const badge = document.createElement('span');
+      badge.className = 'discipline-badge';
+      badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + item[1] + '</svg>';
+      const label = document.createElement('span');
+      label.textContent = item[0];
+      li.append(badge, label);
+      list.append(li);
+    });
+    atlas.after(list);
+  }
+  const style = document.createElement('style');
+  style.textContent = [
+    '.signal-display .atlas{height:clamp(190px,21vw,275px)}',
+    '.signal-display .atlas img,.signal-display .atlas .pulse-orbit{width:100%;height:100%;object-fit:contain}',
+    '.discipline-icons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;list-style:none;padding:0;margin:0 0 6px;text-align:center}',
+    '.discipline-icons li{display:flex;align-items:center;flex-direction:column;gap:7px;color:#b9d9df;font-size:11px;line-height:1.25;font-weight:600;padding:7px 2px;border-radius:12px;transition:background .25s,color .25s}',
+    '.discipline-icons li:hover{background:#3eb6b51c;color:#fff}',
+    '.discipline-badge{display:grid;place-items:center;width:44px;height:44px;border:1px solid #47929b;border-radius:14px;color:#72e1dc;background:#113344;animation:discipline-glow 12s ease-in-out infinite;animation-delay:calc(var(--i)*2.4s)}',
+    '.discipline-badge svg{width:24px;height:24px}',
+    '@keyframes discipline-glow{0%,18%,100%{box-shadow:0 0 0 transparent;border-color:#47929b}7%{box-shadow:0 0 18px #54d3cc66;border-color:#83f1e7}}',
+    '.signal-display .wave{height:20px}',
+    '@media(max-width:600px){.discipline-icons li{font-size:10px;gap:5px}.discipline-badge{width:36px;height:36px;border-radius:10px}.discipline-badge svg{width:21px;height:21px}}',
+    '@media(prefers-reduced-motion:reduce){.discipline-badge{animation:none}.discipline-icons li{transition:none}}'
+  ].join('');
+  document.head.append(style);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mount, {once:true});
+  else mount();
+})();
