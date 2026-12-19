@@ -177,29 +177,10 @@
   const visual=$('.hero-visual'); if(visual){visual.innerHTML='<svg class="radio-scene" viewBox="0 0 520 440" role="img" aria-label="Animated 5G tower with signals connecting RF engineering, automation and product delivery"><defs><linearGradient id="towerfade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63e2c9"/><stop offset="1" stop-color="#c58d64"/></linearGradient><pattern id="radio-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#78b6b1" opacity=".16"/></pattern></defs><rect x="4" y="4" width="512" height="432" rx="22" fill="url(#radio-grid)"/><g fill="none" stroke="#54d7bd" stroke-width="2" opacity=".8"><path class="signal" d="M220 108Q260 66 300 108"/><path class="signal" d="M195 89Q260 20 325 89"/><path class="signal" d="M169 68Q260 -12 351 68"/></g><g fill="none" stroke="url(#towerfade)" stroke-width="3" stroke-linejoin="round"><path d="M260 108L205 350H315L260 108Z M244 175H276 M232 225H288 M219 282H301 M205 350L301 282 232 225 276 175 260 108 M315 350L219 282 288 225 244 175"/><path d="M185 351H335 M260 108V90"/></g><g fill="#74e7cf"><circle cx="260" cy="90" r="5"/></g><g fill="none" stroke="#79bcae" stroke-width="1.5" stroke-dasharray="4 5"><path d="M233 202L104 168 M286 193L411 155 M302 278L414 285"/></g><g font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#d3f5e9"><g class="skill-light"><rect x="24" y="139" width="119" height="34" rx="9" fill="#123b48" stroke="#52c5b3"/><text x="36" y="161">RF engineering</text></g><g class="skill-light" style="animation-delay:1.3s"><rect x="373" y="126" width="120" height="34" rx="9" fill="#123b48" stroke="#52c5b3"/><text x="389" y="148">AI tools</text></g><g class="skill-light" style="animation-delay:2.6s"><rect x="371" y="268" width="132" height="34" rx="9" fill="#123b48" stroke="#c58d64"/><text x="382" y="290">Automation</text></g></g><text x="24" y="409" fill="#8dc9bd" font-family="monospace" font-size="12">FIG. 05 / 5G SIGNAL LAB</text></svg>';visual.removeAttribute('aria-hidden');}
 })();
 
-;(function(){
-  'use strict';
-  function createResume(){
-    const d=globalThis.PORTFOLIO, lines=[];
-    const ascii=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/[^\x20-\x7e]/g,'');
-    function add(s,bold=false){let line='';for(const w of ascii(s).split(/\s+/)){if(line.length+w.length>82){lines.push([line,bold]);line='';}line+=(line?' ':'')+w;}lines.push([line,bold]);}
-    function heading(s){lines.push(['',false]);add(s,true);}
-    add(d.name,true);add(d.title,true);add(d.location+' | '+d.email);add(d.linkedin);heading('Profile');add(d.introduction);
-    heading('Experience');document.querySelectorAll('.role').forEach((r,i)=>{const x=d.roles[i];add(x.title+' | '+x.company,true);add(x.dates);add(x.summary);r.querySelectorAll('li').forEach(li=>add('- '+li.textContent));lines.push(['',false]);});
-    heading('Selected work');d.projects.forEach(p=>{add(p.title,true);add(p.summary);});
-    heading('Skills');d.skills.forEach(g=>{add(g.title,true);add(g.items.join(', '));});
-    heading('Education');d.education.forEach(e=>add(e.degree+' | '+e.school+' | '+e.dates));
-    heading('Credentials');d.credentials.forEach(c=>add(c.name+' | '+c.issuer+' | '+c.date+(c.expired?' | Expired '+c.expired:'')));
-    heading('Recognition');add(d.award.title+' | '+d.award.date);heading('Languages');d.languages.forEach(l=>add(l));
-    const pages=[];for(let i=0;i<lines.length;i+=46)pages.push(lines.slice(i,i+46));
-    const objs=['<< /Type /Catalog /Pages 2 0 R >>','<< /Type /Pages /Kids ['+pages.map((_,i)=>(5+i*2)+' 0 R').join(' ')+'] /Count '+pages.length+' >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];
-    pages.forEach((p,i)=>{let stream='';p.forEach(([s,b],j)=>{const t=s.replace(/([\\()])/g,'\\$1');stream+='BT /F'+(b?2:1)+' 11 Tf 48 '+(750-j*15)+' Td ('+t+') Tj ET\n';});
-      objs.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+(6+i*2)+' 0 R >>');objs.push('<< /Length '+stream.length+' >>\nstream\n'+stream+'endstream');});
-    let out='%PDF-1.4\n', offsets=[0];objs.forEach((o,i)=>{offsets.push(out.length);out+=(i+1)+' 0 obj\n'+o+'\nendobj\n';});const start=out.length;out+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n';offsets.slice(1).forEach(n=>out+=String(n).padStart(10,'0')+' 00000 n \n');out+='trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF';return new Blob([out],{type:'application/pdf'});
-  }
-  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()!=='Download résumé ↓')return;a.addEventListener('click',e=>{e.preventDefault();const url=URL.createObjectURL(createResume()),link=document.createElement('a');link.href=url;link.download='Yash_Shah_Public_Resume.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});});
-})();
 
+;(function(){
+  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Download résumé ↓'){a.href='Yash_Shah_CV.pdf';a.download='Yash_Shah_CV.pdf';}});
+})();
 ;(function(){
   'use strict';
   const portrait=new Image();portrait.alt='Yash Shah';
