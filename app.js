@@ -161,3 +161,6 @@
   window.addEventListener("resize", updateActive);
   updateActive();
 })();
+
+// Load the versioned portfolio experience after the base page renders.
+;(function(){var s=document.createElement('script');s.src='portfolio-v2.js';document.head.append(s);})();
