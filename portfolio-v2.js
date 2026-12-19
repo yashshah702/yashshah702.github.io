@@ -241,3 +241,15 @@
   function sync(){clearInterval(timer);if(motion.matches){label.textContent=skills.join(' · ');}else{show();timer=setInterval(()=>{index=(index+1)%skills.length;show();},5000);}}
   sync();motion.addEventListener('change',sync);
 })();
+
+;(function(){
+  const display=document.querySelector('.signal-display');if(!display)return;
+  const tower=display.querySelector(':scope > svg');if(!tower)return;
+  const atlas=document.createElement('div');atlas.className='atlas';
+  atlas.innerHTML='<img src="signal-atlas.svg" alt="Wireless systems globe" width="560" height="500"><svg class="pulse-orbit" viewBox="0 0 560 500" fill="none" aria-hidden="true"><ellipse cx="280" cy="248" rx="180" ry="61" transform="rotate(-27 280 248)"/></svg>';
+  tower.replaceWith(atlas);
+  const wave=document.createElementNS('http://www.w3.org/2000/svg','svg');wave.setAttribute('class','wave');wave.setAttribute('viewBox','0 0 360 30');wave.setAttribute('preserveAspectRatio','none');wave.setAttribute('aria-hidden','true');
+  wave.innerHTML='<path d="M0 15H30L37 9L44 22L52 3L61 26L70 11L78 15H125L133 9L140 22L148 3L157 26L166 11L174 15H221L229 9L236 22L244 3L253 26L262 11L270 15H360"/>';
+  atlas.after(wave);
+  const css=document.createElement('style');css.textContent='.signal-display .atlas .pulse-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;border-radius:0}.signal-display .wave{width:100%;display:block;border-radius:0;overflow:visible}';document.head.append(css);
+})();
