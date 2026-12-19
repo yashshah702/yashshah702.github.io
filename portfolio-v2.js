@@ -52,6 +52,7 @@
     .quote-avatar img,.photo-placeholder img { width:100%; height:100%; object-fit:cover }
     .quote-avatar canvas { width:100%; height:100%; image-rendering:auto }
     .quote-person figcaption { margin:0; padding:0; border:0 }
+    .hero-portrait { display:block; width:min(100%,420px); aspect-ratio:4/5; object-fit:cover; object-position:center; margin:auto; border-radius:24px; border:1px solid #5bcdbb; box-shadow:0 18px 55px #07172766 }
     .photo-studio { margin-top:24px; padding:20px; border:1px solid #4e6b76; border-radius:15px; display:flex; align-items:center; gap:18px; background:#ffffff08 }
     .photo-placeholder { width:76px; height:76px; font-size:24px }
     .photo-studio h3 { margin:0 0 4px; color:#e7f5f1 }
@@ -110,9 +111,13 @@
   all('.quote-card').forEach((card,i)=>{const item=data.recommendations[i]; card.querySelector('blockquote').textContent='“'+quotes[i]+'”'; const caption=card.querySelector('figcaption'); const person=make('div','quote-person'); const avatar=make('div','quote-avatar',item.name.split(' ').map(w=>w[0]).join('')); avatar.setAttribute('aria-hidden','true'); avatar.replaceChildren(portrait(portraits[i])); caption.querySelector('span').textContent=titles[i]; card.append(person); person.append(avatar,caption);});
   const recIntro=$('#recommendations .section-head p'); if(recIntro) recIntro.textContent='Full recommendations shared by colleagues on LinkedIn.';
   const win=make('article','highlight-card'); win.append(make('span','index-number','04'),make('h3','','E911 readiness'),make('p','','Supported E911 readiness with no failures or escalations over four years.')); $('#highlights').append(win);
-  const studio=make('div','photo-studio'); const preview=make('div','photo-placeholder','YS'); const info=make('div'); info.append(make('h3','','Profile photo preview'),make('p','','Choose a photo to preview it on this device. Publishing it for visitors requires adding the image to the site repository.'));
-  const input=make('input'); input.type='file'; input.accept='image/*'; input.id='profile-preview'; const label=make('label','photo-action','Choose photo'); label.htmlFor=input.id; info.append(input,label); studio.append(preview,info); $('#personal .container').append(studio);
-  let objectUrl; input.addEventListener('change',()=>{const f=input.files[0]; if(!f || !f.type.startsWith('image/')) return; if(objectUrl) URL.revokeObjectURL(objectUrl); objectUrl=URL.createObjectURL(f); const img=make('img'); img.src=objectUrl; img.alt='Your photo preview'; preview.replaceChildren(img);});
+  // Set this to the published portrait filename when Yash provides the image.
+  const profilePhoto = '';
+  if (profilePhoto) {
+    const visual=$('.hero-visual'), img=make('img','hero-portrait');
+    img.src=profilePhoto; img.alt='Professional portrait of Yash Shah';
+    visual.removeAttribute('aria-hidden'); visual.replaceChildren(img);
+  }
   const sections=all('main section[id]'); let queued=false;
   function mark() { let current=sections[0]; const top=$('.site-header').offsetHeight+65; sections.forEach(s=>{if(s.getBoundingClientRect().top<=top) current=s;}); sections.forEach(s=>s.classList.toggle('is-current',s===current)); queued=false; }
   window.addEventListener('scroll',()=>{if(!queued){queued=true; requestAnimationFrame(mark);}}, {passive:true}); window.addEventListener('resize',mark); mark();
