@@ -123,3 +123,76 @@
   window.addEventListener('scroll',()=>{if(!queued){queued=true; requestAnimationFrame(mark);}}, {passive:true}); window.addEventListener('resize',mark); mark();
   all('a[download][href$="Yash_Shah_Public_Resume.pdf"]').forEach(a=>{a.removeAttribute('download'); a.href='#experience'; a.textContent='View experience ↗';});
 })();
+
+;(function(){
+  'use strict';
+  const $=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s));
+  const style=document.createElement('style');
+  function rules(){/*
+    html{scroll-behavior:smooth;scroll-snap-type:y proximity}
+    main>section[id]{scroll-snap-align:start;scroll-margin-top:8px}
+    .highlight-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    .project-card{position:relative;cursor:pointer;transition:transform .22s,box-shadow .22s,border-color .22s;border:1px solid #b9d4ce}
+    .project-card:hover,.project-card:focus-within{transform:translateY(-5px);border-color:#2b9a88;box-shadow:0 14px 34px #0b283528}
+    .project-card .case-button{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+    .project-card .project-copy{padding-bottom:24px}
+    .project-card:focus-within{outline:none}
+    .project-card:has(.case-button:focus-visible){outline:3px solid #269e8c;outline-offset:3px}
+    .project-art{min-height:92px;background:linear-gradient(115deg,#103044,#216359)!important}
+    .role{border:1px solid #bfd0ce;margin:0 0 10px;padding:18px 20px;cursor:pointer;transition:background .2s,border-color .2s}
+    .role:hover,.role:focus-within,.role:has(details[open]){background:#f5faf7;border-color:#399c8c}
+    .role summary{cursor:pointer;color:#176e60}
+    .role:has(details[open]) .role-meta{color:#176e60}
+    .radio-scene{width:100%;max-width:540px;margin:auto;display:block;overflow:visible}
+    .radio-scene .signal{stroke-dasharray:9 7;animation:radio-flow 3s linear infinite}
+    .radio-scene .skill-light{animation:skill-glow 4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+    @keyframes radio-flow{to{stroke-dashoffset:-64}}
+    @keyframes skill-glow{0%,100%{opacity:.55}45%{opacity:1}}
+    .award-feature{border:1px solid #c59b72;border-radius:16px;padding:20px;margin:24px 0;background:linear-gradient(120deg,#f9eee0,#f4faf6);color:#203c45}
+    .award-feature summary{cursor:pointer;font-weight:700}
+    .award-feature p{margin:8px 0 0}
+    #certificates{margin-bottom:24px}
+    @media(max-width:850px){.highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+    @media(max-width:480px){.highlight-grid{grid-template-columns:1fr!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}.radio-scene *{animation:none!important}.project-card,.role{transition:none!important}}
+  */}
+  style.textContent=rules.toString().split('/*')[1].split('*/')[0]; document.head.append(style);
+  all('.case-button').forEach(b=>{b.textContent='';});
+  let pointer=false; document.addEventListener('pointerdown',()=>{pointer=true;},true);
+  document.addEventListener('keydown',()=>{pointer=false;},true);
+  $('#case-dialog').addEventListener('close',()=>{if(pointer && document.activeElement.matches('.case-button')) document.activeElement.blur();});
+  const roles=all('.role');
+  roles.forEach((r,i)=>{const d=r.querySelector('details'); if(!d)return; d.name='career-progression'; if(i===0)d.open=true;
+    d.addEventListener('toggle',()=>{if(d.open)roles.forEach(other=>{const x=other.querySelector('details');if(x && x!==d)x.open=false;});});
+    r.addEventListener('click',e=>{if(!e.target.closest('details,a,button'))d.open=!d.open;});
+  });
+  const cert=$('#certificates'), rec=$('#recommendations .container')||$('#recommendations');
+  if(cert && rec){const heading=cert.previousElementSibling; if(heading)rec.append(heading); rec.append(cert);}
+  const title=$('#recommendations-title'); if(title)title.textContent='Recognition & recommendations';
+  const award=$('#award'); if(award && rec){const feature=document.createElement('details');feature.className='award-feature';
+    const summary=document.createElement('summary');summary.textContent='🏆  WoW in the Spotlight · Individual Award';feature.append(summary);
+    const p=document.createElement('p');p.textContent='Recognition recorded in November 2023.';feature.append(p);rec.insertBefore(feature,rec.firstChild);award.hidden=true;
+  }
+  all('a').filter(a=>a.textContent.trim()==='View experience ↗').forEach(a=>{a.href='Yash_Shah_Public_Resume.pdf';a.download='Yash_Shah_Public_Resume.pdf';a.textContent='Download résumé ↓';});
+  const visual=$('.hero-visual'); if(visual){visual.innerHTML='<svg class="radio-scene" viewBox="0 0 520 440" role="img" aria-label="Animated 5G tower with signals connecting RF engineering, automation and product delivery"><defs><linearGradient id="towerfade" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63e2c9"/><stop offset="1" stop-color="#c58d64"/></linearGradient><pattern id="radio-grid" width="26" height="26" patternUnits="userSpaceOnUse"><path d="M26 0H0V26" fill="none" stroke="#78b6b1" opacity=".16"/></pattern></defs><rect x="4" y="4" width="512" height="432" rx="22" fill="url(#radio-grid)"/><g fill="none" stroke="#54d7bd" stroke-width="2" opacity=".8"><path class="signal" d="M220 108Q260 66 300 108"/><path class="signal" d="M195 89Q260 20 325 89"/><path class="signal" d="M169 68Q260 -12 351 68"/></g><g fill="none" stroke="url(#towerfade)" stroke-width="3" stroke-linejoin="round"><path d="M260 108L205 350H315L260 108Z M244 175H276 M232 225H288 M219 282H301 M205 350L301 282 232 225 276 175 260 108 M315 350L219 282 288 225 244 175"/><path d="M185 351H335 M260 108V90"/></g><g fill="#74e7cf"><circle cx="260" cy="90" r="5"/></g><g fill="none" stroke="#79bcae" stroke-width="1.5" stroke-dasharray="4 5"><path d="M233 202L104 168 M286 193L411 155 M302 278L414 285"/></g><g font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#d3f5e9"><g class="skill-light"><rect x="24" y="139" width="119" height="34" rx="9" fill="#123b48" stroke="#52c5b3"/><text x="36" y="161">RF engineering</text></g><g class="skill-light" style="animation-delay:1.3s"><rect x="373" y="126" width="120" height="34" rx="9" fill="#123b48" stroke="#52c5b3"/><text x="389" y="148">AI tools</text></g><g class="skill-light" style="animation-delay:2.6s"><rect x="371" y="268" width="132" height="34" rx="9" fill="#123b48" stroke="#c58d64"/><text x="382" y="290">Automation</text></g></g><text x="24" y="409" fill="#8dc9bd" font-family="monospace" font-size="12">FIG. 05 / 5G SIGNAL LAB</text></svg>';visual.removeAttribute('aria-hidden');}
+})();
+
+
+;(function(){
+  document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()==='Download résumé ↓'){a.href='Yash_Shah_CV.pdf';a.download='Yash_Shah_CV.pdf';}});
+})();
+;(function(){
+  'use strict';
+  const portrait=new Image();portrait.alt='Yash Shah';
+  portrait.onload=()=>{
+    const mark=document.querySelector('.brand-mark');if(mark){const mini=portrait.cloneNode();mini.alt='';mini.className='brand-photo';mark.replaceChildren(mini);}
+    const intro=document.querySelector('.hero-copy h1');if(intro){const img=portrait.cloneNode();img.className='intro-photo';intro.before(img);}
+  };
+  portrait.src='YS.jpg';
+  const award=new Image();award.alt='WoW in the Spotlight individual awards';
+  award.onload=()=>{const feature=document.querySelector('.award-feature');if(!feature)return;
+    const link=document.createElement('a');link.href='wow.jpg';link.target='_blank';link.rel='noopener';link.textContent='Open award image ↗';
+    award.className='award-image';feature.append(award,link);
+  };award.src='wow.jpg';
+  const css=document.createElement('style');css.textContent='.brand-photo{width:100%;height:100%;object-fit:cover;border-radius:50%}.intro-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #54d7bd;margin:0 0 14px}.award-image{display:block;width:min(100%,640px);height:auto;border-radius:10px;margin:14px 0}.award-feature a{color:#176b60;font-weight:700}';document.head.append(css);
+})();
