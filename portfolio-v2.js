@@ -196,3 +196,48 @@
   };award.src='wow.jpg';
   const css=document.createElement('style');css.textContent='.brand-photo{width:100%;height:100%;object-fit:cover;border-radius:50%}.intro-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #54d7bd;margin:0 0 14px}.award-image{display:block;width:min(100%,640px);height:auto;border-radius:10px;margin:14px 0}.award-feature a{color:#176b60;font-weight:700}';document.head.append(css);
 })();
+
+;(function(){
+  'use strict';
+  const visual=document.querySelector('.hero-visual');
+  const css=document.createElement('style');
+  function rules(){/*
+    .intro-photo{display:none!important}
+    .brand{gap:0!important}.brand-mark{display:grid;place-items:center;overflow:hidden}
+    .portrait-trigger{border:0;background:none;padding:0;cursor:zoom-in;display:flex;align-items:center;margin-right:10px;border-radius:50%}
+    .portrait-trigger:focus-visible{outline:3px solid #5bd8c3;outline-offset:4px}
+    .portrait-dialog{width:min(540px,calc(100% - 30px));max-height:90vh;padding:12px;border:1px solid #426b74;border-radius:20px;background:#0b1726;color:#e9f5f1}
+    .portrait-dialog::backdrop{background:#07121cbd}.portrait-dialog img{width:100%;max-height:75vh;object-fit:contain;display:block;border-radius:12px}
+    .portrait-dialog button{display:block;margin:10px 0 0 auto;border:1px solid #5bd8c3;border-radius:8px;padding:8px 14px;background:#173b44;color:#e9f5f1;cursor:pointer}
+    .signal-display{width:100%;max-width:540px;margin:auto;color:#c5e9df;text-align:center}
+    .signal-display svg{width:100%;display:block;overflow:hidden;border-radius:22px}
+    .signal-pulse{transform-origin:0 0;animation:send-signal 5s ease-out infinite;fill:none;stroke:#64ddc5;stroke-width:2}
+    @keyframes send-signal{0%{transform:scale(.25);opacity:0}12%{opacity:.85}85%{opacity:.2}100%{transform:scale(4.8);opacity:0}}
+    .signal-skill{min-height:84px;display:grid;align-content:center;gap:5px;border:1px solid #426b74;border-radius:14px;background:#102b3b;padding:12px;margin-top:10px}
+    .signal-skill strong{font-size:clamp(20px,3vw,30px);color:#8ce6d2;animation:skill-enter 5s ease-in-out infinite}
+    .signal-skill small{color:#bfd6d9;letter-spacing:.05em}
+    @keyframes skill-enter{0%,100%{opacity:.25;transform:translateY(5px)}18%,80%{opacity:1;transform:translateY(0)}}
+    .signal-dots{display:flex;justify-content:center;gap:7px;margin-top:10px}.signal-dots i{width:7px;height:7px;border-radius:50%;background:#456775}.signal-dots i.active{background:#6be0c5;box-shadow:0 0 9px #6be0c5}
+    @media(prefers-reduced-motion:reduce){.signal-pulse,.signal-skill strong{animation:none!important}}
+  */}
+  css.textContent=rules.toString().split('/*')[1].split('*/')[0];document.head.append(css);
+  const brand=document.querySelector('.brand'), mark=document.querySelector('.brand-mark');
+  if(brand&&mark){
+    const trigger=document.createElement('button');trigger.type='button';trigger.className='portrait-trigger';trigger.setAttribute('aria-label','View Yash Shah’s profile picture');
+    brand.before(trigger);trigger.append(mark);
+    const modal=document.createElement('dialog');modal.className='portrait-dialog';modal.setAttribute('aria-label','Yash Shah profile picture');
+    const image=document.createElement('img');image.src='YS.jpg';image.alt='Professional portrait of Yash Shah';
+    const close=document.createElement('button');close.type='button';close.textContent='Close';close.addEventListener('click',()=>modal.close());
+    modal.append(image,close);document.body.append(modal);trigger.addEventListener('click',()=>modal.showModal());
+    modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});modal.addEventListener('close',()=>trigger.focus());
+  }
+  if(!visual)return;
+  visual.innerHTML='<div class="signal-display"><svg viewBox="0 0 520 350" role="img" aria-label="A radio tower transmitting a slow signal wave"><defs><pattern id="v6grid" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" fill="none" stroke="#75b7ac" opacity=".18"/></pattern><linearGradient id="v6tower" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#79e3ce"/><stop offset="1" stop-color="#c58d64"/></linearGradient></defs><rect width="520" height="350" rx="22" fill="url(#v6grid)"/><g transform="translate(260 93)"><circle class="signal-pulse" r="55"/></g><g fill="none" stroke="url(#v6tower)" stroke-width="3" stroke-linejoin="round"><path d="M260 93L205 310H315L260 93Z M245 152H275 M234 199H286 M221 251H299 M205 310L299 251 234 199 275 152 260 93 M315 310L221 251 286 199 245 152 M185 311H335 M260 93V73"/></g><circle cx="260" cy="73" r="5" fill="#82e9d2"/><path d="M115 311H405" stroke="#63cbb8" opacity=".5"/></svg><div class="signal-skill"><small>WIRELESS · PRODUCT · TECHNOLOGY</small><strong></strong></div><div class="signal-dots" aria-hidden="true"></div></div>';
+  const skills=['5G wireless','RF engineering','AI automation','Product delivery','Platform migration','E911 readiness','Electrical engineering'];
+  const label=visual.querySelector('strong'), dots=visual.querySelector('.signal-dots');
+  skills.forEach(()=>dots.append(document.createElement('i')));
+  let index=0;function show(){label.textContent=skills[index];Array.from(dots.children).forEach((d,i)=>d.classList.toggle('active',i===index));}
+  show();const motion=window.matchMedia('(prefers-reduced-motion: reduce)');let timer;
+  function sync(){clearInterval(timer);if(motion.matches){label.textContent=skills.join(' · ');}else{show();timer=setInterval(()=>{index=(index+1)%skills.length;show();},5000);}}
+  sync();motion.addEventListener('change',sync);
+})();
