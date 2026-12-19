@@ -308,3 +308,44 @@
   }
   start();
 })();
+
+
+// v11: a larger, two-row discipline display.
+(function () {
+  function mountCards() {
+    const list = document.querySelector('.discipline-icons');
+    if (!list || list.children.length !== 5) return;
+    const card = document.createElement('li');
+    card.style.setProperty('--i', 5);
+    const badge = document.createElement('span');
+    badge.className = 'discipline-badge';
+    badge.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-6"/></svg>';
+    const label = document.createElement('span');
+    label.textContent = 'Delivery & Planning';
+    card.append(badge, label);
+    list.append(card);
+  }
+  const style = document.createElement('style');
+  style.textContent = [
+    '.signal-display .atlas{width:180px;height:135px;margin:0 auto 8px}',
+    '.signal-display .atlas img,.signal-display .atlas .pulse-orbit{width:100%;height:100%;object-fit:contain}',
+    '.discipline-icons{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 8px}',
+    '.discipline-icons li{position:relative;overflow:hidden;justify-content:center;gap:9px;min-height:104px;padding:12px 6px;font-size:13px;line-height:1.25;color:#d4e9eb;background:linear-gradient(145deg,#15384a,#102938);border:1px solid #315766;border-radius:16px;transition:transform .25s,border-color .25s,box-shadow .25s}',
+    '.discipline-icons li:hover{transform:translateY(-3px);border-color:#71ddd4;box-shadow:0 8px 22px #061b2b66}',
+    '.discipline-badge{position:relative;width:48px;height:48px;border-radius:15px;animation:card-signal 18s ease-in-out infinite;animation-delay:calc(var(--i)*3s)}',
+    '.discipline-badge svg{width:27px;height:27px}',
+    '.discipline-badge::after{content:"";position:absolute;inset:-4px;border:1px solid #72e1dc;border-radius:18px;opacity:0;animation:card-ring 18s ease-out infinite;animation-delay:calc(var(--i)*3s);pointer-events:none}',
+    '@keyframes card-signal{0%,13%,100%{box-shadow:0 0 0 transparent;border-color:#47929b;color:#72e1dc}5%{box-shadow:0 0 22px #54d3cc77;border-color:#9af4e7;color:#c1fff4}}',
+    '@keyframes card-ring{0%,13%,100%{opacity:0;transform:scale(.95)}4%{opacity:.7;transform:scale(1)}9%{opacity:0;transform:scale(1.2)}}',
+    '@media(max-width:600px){.signal-display .atlas{width:140px;height:105px}.discipline-icons{gap:7px}.discipline-icons li{min-height:88px;font-size:11px;gap:6px;padding:8px 3px}.discipline-badge{width:38px;height:38px;border-radius:11px}.discipline-badge svg{width:23px;height:23px}}',
+    '@media(prefers-reduced-motion:reduce){.discipline-badge,.discipline-badge::after{animation:none}.discipline-icons li{transition:none}.discipline-icons li:hover{transform:none}}'
+  ].join('');
+  document.head.append(style);
+  if (document.querySelector('.discipline-icons')) mountCards();
+  else {
+    const observer = new MutationObserver(function () {
+      if (document.querySelector('.discipline-icons')) { observer.disconnect(); mountCards(); }
+    });
+    observer.observe(document.documentElement, {childList:true, subtree:true});
+  }
+})();
