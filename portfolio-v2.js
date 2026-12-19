@@ -349,3 +349,51 @@
     observer.observe(document.documentElement, {childList:true, subtree:true});
   }
 })();
+
+
+// Header contact shortcuts and focused hero actions.
+(function () {
+  function updateActions() {
+    const resume = document.querySelector('.header-resume');
+    if (resume && !document.querySelector('.header-contact-links')) {
+      const links = document.createElement('div');
+      links.className = 'header-contact-links';
+      const entries = [
+        ['Email me', 'mailto:yashshah702@yahoo.in', '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>'],
+        ['LinkedIn', 'https://www.linkedin.com/in/yshah1/', '<span class="linkedin-mark" aria-hidden="true">in</span>']
+      ];
+      entries.forEach(function (entry) {
+        const link = document.createElement('a');
+        link.href = entry[1];
+        link.setAttribute('aria-label', entry[0]);
+        link.title = entry[0];
+        link.innerHTML = entry[2] + '<span class="header-link-label">' + entry[0] + '</span>';
+        links.append(link);
+      });
+      resume.before(links);
+    }
+    const actions = document.querySelector('.hero-actions');
+    if (actions) {
+      const primary = actions.querySelector('a[href="#work"]');
+      if (primary) {
+        const experience = document.createElement('a');
+        experience.className = 'button button-outline';
+        experience.href = '#experience';
+        experience.textContent = 'View experience';
+        actions.replaceChildren(primary, experience);
+      }
+    }
+  }
+  const style = document.createElement('style');
+  style.textContent = [
+    '.header-contact-links{display:flex;align-items:center;gap:6px;flex-shrink:0}',
+    '.header-contact-links a{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:34px;padding:5px 8px;border:1px solid #385566;border-radius:9px;color:#a9e8e3;text-decoration:none;font-size:12px;font-weight:650;white-space:nowrap}',
+    '.header-contact-links a:hover,.header-contact-links a:focus-visible{color:#fff;border-color:#74ded4;background:#1c4351}',
+    '.header-contact-links svg{width:16px;height:16px}.linkedin-mark{font-size:15px;font-weight:800;line-height:1}',
+    '@media(max-width:1250px){.header-link-label{display:none}.header-contact-links a{width:32px;padding:4px}.header-contact-links{gap:4px}}',
+    '@media(max-width:600px){.header-contact-links a{width:29px;min-height:30px}.header-contact-links{gap:3px}}'
+  ].join('');
+  document.head.append(style);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateActions, {once:true});
+  else updateActions();
+})();
