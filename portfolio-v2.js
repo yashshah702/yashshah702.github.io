@@ -199,3 +199,19 @@
   }
   document.querySelectorAll('a').forEach(a=>{if(a.textContent.trim()!=='Download résumé ↓')return;a.addEventListener('click',e=>{e.preventDefault();const url=URL.createObjectURL(createResume()),link=document.createElement('a');link.href=url;link.download='Yash_Shah_Public_Resume.pdf';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);});});
 })();
+
+;(function(){
+  'use strict';
+  const portrait=new Image();portrait.alt='Yash Shah';
+  portrait.onload=()=>{
+    const mark=document.querySelector('.brand-mark');if(mark){const mini=portrait.cloneNode();mini.alt='';mini.className='brand-photo';mark.replaceChildren(mini);}
+    const intro=document.querySelector('.hero-copy h1');if(intro){const img=portrait.cloneNode();img.className='intro-photo';intro.before(img);}
+  };
+  portrait.src='YS.jpg';
+  const award=new Image();award.alt='WoW in the Spotlight individual awards';
+  award.onload=()=>{const feature=document.querySelector('.award-feature');if(!feature)return;
+    const link=document.createElement('a');link.href='wow.jpg';link.target='_blank';link.rel='noopener';link.textContent='Open award image ↗';
+    award.className='award-image';feature.append(award,link);
+  };award.src='wow.jpg';
+  const css=document.createElement('style');css.textContent='.brand-photo{width:100%;height:100%;object-fit:cover;border-radius:50%}.intro-photo{width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #54d7bd;margin:0 0 14px}.award-image{display:block;width:min(100%,640px);height:auto;border-radius:10px;margin:14px 0}.award-feature a{color:#176b60;font-weight:700}';document.head.append(css);
+})();
